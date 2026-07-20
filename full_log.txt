@@ -1,0 +1,9 @@
+[2026-07-20T09:30:00Z INFO rlog::app] application started
+[2026-07-20T09:31:12Z INFO rlog::app] loaded configuration from rlog.toml
+[2026-07-20T09:32:05Z WARN rlog::network] connection is slow
+[2026-07-20T09:32:45Z ERROR rlog::network] connection failed
+[2026-07-20T09:33:10Z INFO rlog::retry] retrying connection
+[2026-07-20T09:33:40Z INFO rlog::network] connection established
+[2026-07-20T09:34:01Z WARN rlog::parser] skipped malformed log line
+[2026-07-20T09:35:22Z ERROR rlog::storage] failed to write archive file
+[2026-07-20T09:36:00Z INFO rlog::app] shutdown requested
