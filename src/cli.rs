@@ -41,7 +41,7 @@ pub enum Commands {
     },
 }
 
-#[derive(Debug, Clone, ValueEnum)]
+#[derive(Debug, Clone, ValueEnum, PartialEq)]
 pub enum Level {
     Info,
     Warn,

@@ -1,5 +1,6 @@
 mod app;
 mod cli;
+mod filter;
 
 use clap::Parser;
 use cli::Cli;
