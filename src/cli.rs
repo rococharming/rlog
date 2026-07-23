@@ -2,9 +2,7 @@ use clap::{Parser, Subcommand, ValueEnum};
 use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
-#[command(name = "rlog")]
-#[command(version = "0.1.0")]
-#[command(about = "A simple log filtering and analysis CLI")]
+#[command(version, about = "A simple log filtering and analysis CLI")]
 pub struct Cli {
     #[command(subcommand)]
     pub command: Commands,
@@ -14,10 +12,10 @@ pub struct Cli {
 pub enum Commands {
     /// Print log lines, optionally filtered bu level or keyword.
     View {
-        /// Path to the log file.
+        /// Path to the log file
         file: PathBuf,
 
-        /// Only show log lines with this level.
+        /// Only show log lines with this level
         #[arg(long, value_enum)]
         level: Option<Level>,
 
@@ -26,7 +24,7 @@ pub enum Commands {
         contains: Option<String>,
     },
 
-    /// Count log lines, optionally filtered bu level or keyword.
+    /// Count log lines, optionally filtered by level or keyword.
     Stats {
         /// Path to the log file.
         file: PathBuf,
@@ -41,8 +39,10 @@ pub enum Commands {
     },
 }
 
-#[derive(Debug, Clone, ValueEnum, PartialEq)]
+#[derive(ValueEnum, Debug, Clone, PartialEq)]
 pub enum Level {
+    Trace,
+    Debug,
     Info,
     Warn,
     Error,
