@@ -1,15 +1,18 @@
 mod app;
 mod cli;
+mod filter;
+mod stats;
 
+use crate::app::run;
+use crate::cli::Cli;
 use clap::Parser;
-use cli::Cli;
 use std::process;
 
 fn main() {
     let cli = Cli::parse();
 
-    if let Err(err) = app::run(cli.command) {
-        eprintln!("rlog error: {}", err);
+    if let Err(e) = run(cli.command) {
+        eprintln!("rlog error: {}", e);
         process::exit(1);
     }
 }
